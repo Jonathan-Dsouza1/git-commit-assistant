@@ -14,16 +14,17 @@ public class BranchMetadataRepository {
     private final Path metadataFile;
     private final ObjectMapper mapper = new ObjectMapper();
 
-    public BranchMetadataRepository(Path repositoryRoot) {
-        Path metadataDirectory = repositoryRoot.resolve(".gca");
+    public BranchMetadataRepository(Path metadataFile) {
+
+        this.metadataFile = metadataFile;
 
         try {
-            Files.createDirectories(metadataDirectory);
+            Files.createDirectories(metadataFile.getParent());
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(
+                    "Unable to create metadata directory", e
+            );
         }
-
-        this.metadataFile = metadataDirectory.resolve("branches.json");
     }
 
     public void save(BranchMetadata metadata) {

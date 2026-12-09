@@ -78,7 +78,9 @@ public class TrackCommand implements Callable<Integer>{
             );
 
             BranchMetadataRepository repository =
-                    new BranchMetadataRepository(root);
+                    new BranchMetadataRepository(
+                            git.getMetadataFilePath()
+                    );
 
             repository.save(metadata);
 

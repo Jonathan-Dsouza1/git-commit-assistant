@@ -74,4 +74,21 @@ public class GitClient {
                 "rev-parse", "--verify", ref + "^{commit}"
         );
     }
+
+    public Path getMetadataFilePath() {
+
+        String gitPath = execute(
+                "rev-parse",
+                "--git-path",
+                "gca/branches.json"
+        );
+
+        Path path = Path.of(gitPath);
+
+        if (!path.isAbsolute()) {
+            path = workingDirectory.resolve(path);
+        }
+
+        return path.normalize();
+    }
 }

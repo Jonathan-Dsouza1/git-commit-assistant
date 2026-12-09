@@ -53,3 +53,6 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# Maven Shade Plugin
+dependency-reduced-pom.xml

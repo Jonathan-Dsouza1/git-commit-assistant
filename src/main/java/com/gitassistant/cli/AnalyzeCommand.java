@@ -30,7 +30,9 @@ public class AnalyzeCommand implements Callable<Integer> {
             git = new GitClient(root);
 
             BranchMetadataRepository repository =
-                    new BranchMetadataRepository(root);
+                    new BranchMetadataRepository(
+                            git.getMetadataFilePath()
+                    );
 
             DiffService diffService =
                     new DiffService(git, repository);
